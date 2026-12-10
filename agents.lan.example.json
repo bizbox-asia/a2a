@@ -1,0 +1,28 @@
+{
+  "agents": [
+    {
+      "id": "agy-1",
+      "role": "Antigravity Machine 1 (macOS / Orchestrator)",
+      "url": "http://192.168.1.10:9101",
+      "token": "REPLACE_WITH_SHARED_SECRET"
+    },
+    {
+      "id": "agy-2",
+      "role": "Antigravity Machine 2 (Windows / Worker)",
+      "url": "http://192.168.1.11:9102",
+      "token": "REPLACE_WITH_SHARED_SECRET"
+    },
+    {
+      "id": "opencode-1",
+      "role": "OpenCode Machine 1 (macOS / Review & Refactor)",
+      "url": "http://192.168.1.10:9103",
+      "token": "REPLACE_WITH_SHARED_SECRET"
+    },
+    {
+      "id": "opencode-2",
+      "role": "OpenCode Machine 2 (Windows / Build & Test)",
+      "url": "http://192.168.1.11:9104",
+      "token": "REPLACE_WITH_SHARED_SECRET"
+    }
+  ]
+}

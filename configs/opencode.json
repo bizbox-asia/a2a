@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "a2a": {
+      "type": "local",
+      "command": [
+        "$HOME/workspace/a2a/target/release/a2a",
+        "mcp",
+        "--config",
+        "$HOME/workspace/a2a/agents.json"
+      ],
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[package]
+name = "a2a"
+version = "0.9.0"
+edition = "2024"
+description = "Single-binary Rust A2A server and MCP stdio bridge for your AI coding agents (OpenCode, Antigravity, Claude Code, Codex, Gemini)"
+license-file = "LICENSE"
+repository = "https://github.com/bizbox-asia/a2a"
+homepage = "https://a2a.bizbox.asia"
+readme = "README.md"
+rust-version = "1.91"
+keywords = ["a2a", "mcp", "agent", "p2p", "cli"]
+categories = ["command-line-utilities", "network-programming", "development-tools"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "env"] }
+futures-util = "0.3"
+hyper = { version = "1", features = ["server"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "http1", "http2"] }
+ipnet = "2"
+iroh = "1.5"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
+rustls-pki-types = { version = "1", features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "logging", "tls12"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower = "0.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "v5"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = "z"

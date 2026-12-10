@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "a2a": {
+      "command": "$HOME/workspace/a2a/target/release/a2a",
+      "args": [
+        "mcp",
+        "--config",
+        "$HOME/workspace/a2a/agents.json"
+      ]
+    }
+  }
+}

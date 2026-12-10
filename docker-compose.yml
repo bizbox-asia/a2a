@@ -1,0 +1,30 @@
+# a2a: mesh node
+# Usage: docker compose up --build
+# The landing page lives in its own repository.
+services:
+  mesh:
+    build: .
+    image: a2a:0.9.0
+    # Dev default only - always override A2A_TOKEN outside a sandbox.
+    environment:
+      A2A_TOKEN: ${A2A_TOKEN:-dev-token-change-me}
+    command:
+      - serve
+      - --name
+      - docker-node
+      - --mode
+      - mock
+      - --bind
+      - 0.0.0.0
+      - --port
+      - "9101"
+      - --workspace
+      - /home/mesh
+    ports:
+      - "9101:9101"
+    volumes:
+      - mesh-data:/home/mesh/.config/a2a
+    restart: unless-stopped
+
+volumes:
+  mesh-data:

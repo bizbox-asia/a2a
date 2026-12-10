@@ -1,0 +1,15 @@
+[Unit]
+Description=a2a A2A Worker Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust --name, --mode (antigravity or opencode), --port and --workspace per machine
+ExecStart=/usr/local/bin/a2a serve --name opencode-1 --mode opencode --port 9103 --opencode-url http://127.0.0.1:4096
+Environment=A2A_TOKEN=CHANGE_ME_SECRET_TOKEN
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

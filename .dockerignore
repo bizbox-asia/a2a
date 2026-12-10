@@ -1,0 +1,40 @@
+# Build artifacts
+target/
+
+# VCS / agent metadata
+.git/
+.gitlab/
+.githooks/
+.decisions/
+.omo/
+.a2a-worktrees/
+
+# Secrets and runtime state (never bake tokens or keys into an image)
+.a2a-*
+*.token
+*.iroh.key
+*.p12
+id_rsa*
+*.audit.jsonl
+*.tasks.json
+agents.local.json
+agents.json
+agents.lan.example.json
+**/.env
+**/*.pem
+**/*.key
+
+# Logs and local noise
+*.log
+gate-*.log
+bench/
+docs/
+scripts/
+service/
+deploy/
+configs/
+
+# Docker metadata
+Dockerfile
+.dockerignore
+docker-compose.yml

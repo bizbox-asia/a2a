@@ -1,0 +1,4 @@
+# Shell scripts and git hooks must keep LF: a CRLF shebang breaks macOS/Linux and
+# Git Bash. PowerShell keeps the platform default.
+*.sh text eol=lf
+.githooks/* text eol=lf
